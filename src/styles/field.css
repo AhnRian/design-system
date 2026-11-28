@@ -1,0 +1,20 @@
+.ds-field { display: flex; flex-direction: column; gap: var(--ds-space-2); }
+.ds-field__label { font-size: 14px; font-weight: 500; color: var(--ds-color-fg); }
+.ds-field__required { color: var(--ds-color-accent-soft); }
+.ds-field__hint { margin: 0; font-size: 12.5px; color: var(--ds-color-fg-subtle); }
+.ds-field__error { margin: 0; font-size: 12.5px; color: var(--ds-color-danger); }
+.ds-input {
+  height: 48px;
+  padding: 0 var(--ds-space-4);
+  border-radius: var(--ds-radius-md);
+  border: 1px solid var(--ds-color-border-subtle);
+  background: var(--ds-color-input);
+  color: var(--ds-color-fg);
+  font: inherit;
+  font-size: 16px; /* iOS 확대 방지 */
+  transition: border-color var(--ds-duration-base), box-shadow var(--ds-duration-base);
+}
+.ds-input::placeholder { color: var(--ds-color-fg-subtle); }
+.ds-input:focus-visible { outline: none; border-color: var(--ds-color-focus); box-shadow: var(--ds-focus-ring); }
+.ds-input[aria-invalid="true"] { border-color: var(--ds-color-danger); }
+.ds-input:disabled { opacity: 0.5; cursor: not-allowed; }
