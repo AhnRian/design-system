@@ -1,0 +1,31 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { contrast } from "./contrast";
+
+const css = readFileSync(resolve(process.cwd(), "src/styles/tokens.css"), "utf8");
+
+function block(selectorStart: string): Record<string, string> {
+  const start = css.indexOf(selectorStart);
+  if (start < 0) throw new Error(`missing block ${selectorStart}`);
+  const body = css.slice(css.indexOf("{", start) + 1, css.indexOf("}", start));
+  return Object.fromEntries([...body.matchAll(/(--ds-[\w-]+)\s*:\s*([^;]+);/g)].map((m) => [m[1], m[2]!.trim()]));
+}
+
+const themes = { dark: block(":root"), light: { ...block(":root"), ...block('[data-ds-theme="light"]') } };
+
+describe.each(Object.entries(themes))("%s theme", (_name, t) => {
+  const bg = t["--ds-color-bg"]!;
+  test.each(["--ds-color-fg", "--ds-color-fg-muted", "--ds-color-fg-subtle"])("%s on bg ≥ 4.5:1", (token) => {
+    expect(contrast(t[token]!, bg)).toBeGreaterThanOrEqual(4.5);
+  });
+  test("on-accent text on accent ≥ 4.5:1", () => {
+    expect(contrast(t["--ds-color-on-accent"]!, t["--ds-color-accent-strong"]!)).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(t["--ds-color-on-accent"]!, t["--ds-color-accent"]!)).toBeGreaterThanOrEqual(4.5);
+  });
+  test("focus color on bg ≥ 3:1 (non-text)", () => {
+    expect(contrast(t["--ds-color-focus"]!, bg)).toBeGreaterThanOrEqual(3);
+  });
+  test("danger text on bg ≥ 4.5:1", () => {
+    expect(contrast(t["--ds-color-danger"]!, bg)).toBeGreaterThanOrEqual(4.5);
+  });
+});
