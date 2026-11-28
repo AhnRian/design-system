@@ -4,29 +4,51 @@ import AxeBuilder from "@axe-core/playwright";
 const axe = (page: Page) =>
   new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).exclude(".ds-fx");
 
+type Theme = "dark" | "light";
+
+/** Storybook 스토리 iframe을 직접 연다. 테마는 툴바 전역값(globals=theme:...)으로 지정하고, a11y 애드온의 자동 axe 실행은 꺼서(a11y.manual) 테스트의 axe와 겹치지 않게 한다. */
+async function openStory(page: Page, id: string, theme: Theme = "dark") {
+  await page.goto(`iframe.html?id=${id}&viewMode=story&globals=theme:${theme};a11y.manual:true`);
+  await expect(page.locator("#storybook-root > *").first()).toBeAttached();
+  await expect(page.locator("html")).toHaveAttribute("data-ds-theme", theme);
+}
+
+const FORM = "examples-room-form--default";
+
 test.beforeEach(async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" }); // 애니메이션이 대비 계산을 흔들지 않게
-  await page.goto("./");
 });
 
+const STORIES = [
+  FORM,
+  "components-button--sizes",
+  "components-button--icon",
+  "components-tag--variants",
+  "components-tag--status",
+  "components-avatar--group",
+  "components-avatar--initials",
+  "components-glasscard--default",
+];
+
 for (const theme of ["dark", "light"] as const) {
-  test(`${theme} theme has no axe violations (incl. color contrast)`, async ({ page }) => {
-    if (theme === "light") {
-      await page.getByRole("button", { name: "밝은 테마" }).click();
-      await expect(page.locator('main[data-ds-theme="light"]')).toBeAttached();
-    }
-    const { violations } = await axe(page).analyze();
-    expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
-  });
+  for (const id of STORIES) {
+    test(`${id} (${theme}) has no axe violations (incl. color contrast)`, async ({ page }) => {
+      await openStory(page, id, theme);
+      const { violations } = await axe(page).analyze();
+      expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
+    });
+  }
 }
 
 test("focus ring is visible on keyboard focus", async ({ page }) => {
+  await openStory(page, FORM);
   await page.keyboard.press("Tab");
   const shadow = await page.evaluate(() => getComputedStyle(document.activeElement!).boxShadow);
   expect(shadow).not.toBe("none");
 });
 
 test("stepper works with the keyboard only", async ({ page }) => {
+  await openStory(page, FORM);
   const sb = page.getByRole("spinbutton", { name: "전체 인원" });
   await sb.focus();
   await page.keyboard.press("ArrowUp");
@@ -37,6 +59,7 @@ test("stepper works with the keyboard only", async ({ page }) => {
 });
 
 test("modal traps focus, closes with Escape and restores focus", async ({ page }) => {
+  await openStory(page, FORM);
   const opener = page.getByRole("button", { name: "방 만들기" });
   // Safari는 마우스 클릭으로 버튼에 포커스를 주지 않으므로 키보드로 연다(포커스 복원은 키보드 흐름의 요구사항).
   await opener.focus();
@@ -69,6 +92,7 @@ test("modal traps focus, closes with Escape and restores focus", async ({ page }
 });
 
 test("error message is announced and linked", async ({ page }) => {
+  await openStory(page, FORM);
   const input = page.getByRole("textbox", { name: "방 이름" });
   await input.fill("가".repeat(21));
   await expect(page.getByRole("alert")).toHaveText("20자 이하로 입력해 주세요");
@@ -77,12 +101,14 @@ test("error message is announced and linked", async ({ page }) => {
 });
 
 test("twinkle animation stops when reduced motion is requested", async ({ page }) => {
+  await openStory(page, "effects-ambient--twinkle-effect");
   const star = page.locator(".ds-twinkle__star").first();
   await expect(star).toBeAttached();
   expect(await star.evaluate((el) => getComputedStyle(el).animationName)).toBe("none");
 });
 
 test("modal: backdrop click closes, drag from an input to the backdrop does not", async ({ page }) => {
+  await openStory(page, FORM);
   await page.getByRole("button", { name: "방 만들기" }).click();
   const dialog = page.getByRole("dialog", { name: "방 만들기" });
   await expect(dialog).toBeVisible();
