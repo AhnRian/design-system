@@ -1,17 +1,16 @@
 import { useMemo, type CSSProperties } from "react";
 import { cx } from "../internal/cx";
 import { mulberry32 } from "../internal/random";
-
-export type EffectProps = { count?: number; seed?: number; className?: string };
+import type { EffectProps } from "./types";
 
 export function Bokeh({ count = 14, seed = 1, warm = true, className }: EffectProps & { warm?: boolean }) {
   const dots = useMemo(() => {
     const r = mulberry32(seed);
     return Array.from({ length: count }, () => ({
-      "--x": `${(r() * 100).toFixed(2)}%`,
-      "--y": `${(r() * 100).toFixed(2)}%`,
-      "--size": `${(24 + r() * 90).toFixed(0)}px`,
-      "--o": (0.08 + r() * 0.22).toFixed(2),
+      "--ds-fx-x": `${(r() * 100).toFixed(2)}%`,
+      "--ds-fx-y": `${(r() * 100).toFixed(2)}%`,
+      "--ds-fx-size": `${(24 + r() * 90).toFixed(0)}px`,
+      "--ds-fx-o": (0.08 + r() * 0.22).toFixed(2),
     }));
   }, [count, seed]);
   return (

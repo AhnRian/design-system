@@ -1,23 +1,22 @@
 .ds-fx { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
 .ds-bokeh__dot {
-  position: absolute; left: var(--x); top: var(--y);
-  width: var(--size); height: var(--size); margin: calc(var(--size) / -2) 0 0 calc(var(--size) / -2);
-  border-radius: 50%; opacity: var(--o); filter: blur(6px);
+  position: absolute; left: var(--ds-fx-x); top: var(--ds-fx-y);
+  width: var(--ds-fx-size); height: var(--ds-fx-size); margin: calc(var(--ds-fx-size) / -2) 0 0 calc(var(--ds-fx-size) / -2);
+  border-radius: 50%; opacity: var(--ds-fx-o); filter: blur(6px);
   background: radial-gradient(circle, rgba(201, 208, 220, 0.9), transparent 70%);
 }
 .ds-bokeh--warm .ds-bokeh__dot { background: radial-gradient(circle, rgba(255, 226, 176, 0.95), transparent 70%); }
 .ds-twinkle__star {
-  position: absolute; left: var(--x); top: var(--y); width: var(--size); height: var(--size);
+  position: absolute; left: var(--ds-fx-x); top: var(--ds-fx-y); width: var(--ds-fx-size); height: var(--ds-fx-size);
   border-radius: 50%; background: var(--ds-color-bulb);
-  animation: ds-twinkle var(--dur) ease-in-out var(--delay) infinite;
+  animation: ds-twinkle var(--ds-fx-dur) ease-in-out var(--ds-fx-delay) infinite;
 }
 .ds-snow__flake {
-  position: absolute; top: -10px; left: var(--x); width: var(--size); height: var(--size);
-  border-radius: 50%; background: #fff; opacity: var(--o);
-  animation: ds-fall var(--dur) linear var(--delay) infinite; will-change: transform;
+  position: absolute; top: -10px; left: var(--ds-fx-x); width: var(--ds-fx-size); height: var(--ds-fx-size);
+  border-radius: 50%; background: #fff; opacity: var(--ds-fx-o);
+  animation: ds-fall var(--ds-fx-dur) linear var(--ds-fx-delay) infinite; will-change: transform;
 }
-@keyframes ds-fall { to { transform: translate3d(var(--drift), calc(100vh + 20px), 0); } }
-@keyframes ds-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+@keyframes ds-fall { to { transform: translate3d(var(--ds-fx-drift), calc(100vh + 20px), 0); } }
 @media (prefers-reduced-motion: reduce) {
   .ds-snow { display: none; }
   .ds-twinkle__star { animation: none; }

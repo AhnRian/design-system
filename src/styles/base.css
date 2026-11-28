@@ -16,6 +16,7 @@
   border: 0;
 }
 @keyframes ds-spin { to { transform: rotate(360deg); } }
+@keyframes ds-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
 @media (prefers-reduced-motion: reduce) {
   .ds-root *, .ds-root *::before, .ds-root *::after,
   [class^="ds-"], [class^="ds-"]::before, [class^="ds-"]::after {

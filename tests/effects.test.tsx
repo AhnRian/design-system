@@ -17,3 +17,10 @@ test("same seed renders identical markup (SSR-safe hydration)", () => {
   expect(renderToString(<Snowfall seed={9} />)).toBe(renderToString(<Snowfall seed={9} />));
   expect(renderToString(<Snowfall seed={9} />)).not.toBe(renderToString(<Snowfall seed={10} />));
 });
+
+test("effect items use --ds-fx- prefixed custom properties", () => {
+  const { container } = render(<Bokeh count={2} seed={5} />);
+  const style = container.querySelector<HTMLElement>(".ds-bokeh__dot")!.getAttribute("style")!;
+  expect(style).toContain("--ds-fx-x");
+  expect(style).not.toMatch(/(^|[;\s])--x:/);
+});
