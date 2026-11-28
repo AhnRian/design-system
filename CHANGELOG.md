@@ -1,5 +1,11 @@
 # @black-peach-cake/design-system
 
+## 0.1.1
+
+### Patch Changes
+
+- 0742949: 배포를 npm Trusted Publishing(토큰 없음)으로 전환하고 README·SECURITY의 배포 안내를 실제 상태로 고침
+
 ## 0.1.0
 
 ### Minor Changes
