@@ -7,15 +7,17 @@
   background: var(--ds-glass-fallback);
   color: var(--ds-color-fg);
   box-shadow: var(--ds-glass-edge), var(--ds-shadow-lg);
-  overflow: auto;
+  overflow: hidden;
 }
+/* 스크롤은 패널이 맡는다. 스크롤바가 패널 영역 안에 있어야 배경 클릭 판정(패널 바깥)에 걸리지 않는다. */
+.ds-modal[open] { display: flex; flex-direction: column; }
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .ds-modal { background: var(--ds-glass-bg); -webkit-backdrop-filter: var(--ds-glass-blur); backdrop-filter: var(--ds-glass-blur); }
 }
 .ds-modal::backdrop { background: rgba(7, 8, 12, 0.55); }
 .ds-modal[open] { animation: ds-modal-in var(--ds-duration-base) ease-out; }
 @keyframes ds-modal-in { from { opacity: 0; transform: translateY(8px) scale(0.98); } }
-.ds-modal__panel { padding: var(--ds-space-6) var(--ds-space-5) var(--ds-space-5); display: flex; flex-direction: column; gap: var(--ds-space-4); }
+.ds-modal__panel { min-height: 0; overflow: auto; padding: var(--ds-space-6) var(--ds-space-5) var(--ds-space-5); display: flex; flex-direction: column; gap: var(--ds-space-4); }
 .ds-modal__header { display: flex; align-items: center; justify-content: space-between; gap: var(--ds-space-3); }
 .ds-modal__title { margin: 0; font-family: var(--ds-font-hand); font-weight: 400; font-size: 30px; line-height: 1.1; }
 .ds-modal__desc { margin: calc(-1 * var(--ds-space-2)) 0 0; font-size: 14px; color: var(--ds-color-fg-muted); }

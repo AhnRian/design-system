@@ -19,6 +19,7 @@ const Close = () => (
 export function Modal({ open, onOpenChange, title, description, children, closeLabel = "Close", className }: ModalProps) {
   const ref = useRef<HTMLDialogElement>(null);
   const returnFocus = useRef<HTMLElement | null>(null);
+  const downOnBackdrop = useRef(false);
   const titleId = useId();
   const descId = useId();
 
@@ -32,6 +33,14 @@ export function Modal({ open, onOpenChange, title, description, children, closeL
       dialog.close();
     }
   }, [open]);
+
+  // 열린 채로 언마운트되면 close 이벤트가 오지 않으므로 여기서 포커스를 되돌린다.
+  useEffect(() => {
+    const dialog = ref.current;
+    return () => {
+      if (dialog?.open) returnFocus.current?.focus();
+    };
+  }, []);
 
   return (
     // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions -- 배경 클릭 닫기. 키보드는 Esc(cancel)로 처리된다.
@@ -49,8 +58,22 @@ export function Modal({ open, onOpenChange, title, description, children, closeL
         returnFocus.current = null;
         if (open) onOpenChange(false);
       }}
+      onPointerDown={(e) => {
+        downOnBackdrop.current = e.target === e.currentTarget;
+      }}
       onClick={(e) => {
-        if (e.target === e.currentTarget) onOpenChange(false);
+        // 누름과 뗌이 모두 배경에서 일어나고, 그 점이 패널 바깥일 때만 닫는다.
+        // (입력창에서 드래그해 바깥에서 뗀 경우나 dialog 자체의 스크롤바 클릭은 닫지 않는다.)
+        const startedOnBackdrop = downOnBackdrop.current;
+        downOnBackdrop.current = false;
+        if (!startedOnBackdrop || e.target !== e.currentTarget) return;
+        const panel = e.currentTarget.querySelector(".ds-modal__panel");
+        if (panel) {
+          const r = panel.getBoundingClientRect();
+          const inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+          if (inside) return;
+        }
+        onOpenChange(false);
       }}
     >
       {open && (

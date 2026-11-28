@@ -55,7 +55,7 @@ import { Button, Field, Input, Stepper } from "@black-peach-cake/design-system";
 | `Tag`, `StatusDot` | 상태 표시. StatusDot은 글자 라벨 필수 |
 | `Avatar`, `AvatarGroup` | 이미지 실패·안전하지 않은 URL이면 이니셜, `+N` 표시 |
 | `GlassCard` | blur 미지원·투명도 줄이기 설정에서는 불투명 배경 |
-| `Modal` | 네이티브 `<dialog>`, Esc·배경 클릭 닫기, 포커스 복원 |
+| `Modal` | 네이티브 `<dialog>`, Esc·배경 클릭 닫기(누름·뗌이 모두 패널 바깥일 때만), 포커스 복원(열린 채 언마운트돼도) |
 | `Bokeh`, `Twinkle`, `Snowfall` | 장식용(`aria-hidden`), `seed`로 SSR과 같은 위치, 동작 줄이기 시 정지. 부모 요소에 `position: relative` 필요 |
 
 `Field` 안의 `Input`은 항상 `Field`의 id를 씁니다. id를 지정하려면 `<Field id="...">`를 쓰세요.

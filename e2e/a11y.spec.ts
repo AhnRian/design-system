@@ -80,3 +80,20 @@ test("snow is hidden when reduced motion is requested", async ({ page }) => {
   await expect(page.locator(".ds-snow")).toHaveCount(1);
   await expect(page.locator(".ds-snow")).toBeHidden();
 });
+
+test("modal: backdrop click closes, drag from an input to the backdrop does not", async ({ page }) => {
+  await page.getByRole("button", { name: "방 만들기" }).click();
+  const dialog = page.getByRole("dialog", { name: "방 만들기" });
+  await expect(dialog).toBeVisible();
+  const input = dialog.getByRole("textbox", { name: "방 이름" });
+  await input.fill("크리스마스 정모");
+  const box = (await input.boundingBox())!;
+  await page.mouse.move(box.x + box.width - 4, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(4, 4, { steps: 5 });
+  await page.mouse.up();
+  await expect(dialog).toBeVisible();
+  await expect(input).toHaveValue("크리스마스 정모");
+  await page.mouse.click(4, 4);
+  await expect(dialog).toBeHidden();
+});
