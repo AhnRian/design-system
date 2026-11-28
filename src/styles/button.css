@@ -12,7 +12,7 @@
   -webkit-tap-highlight-color: transparent;
   transition: transform var(--ds-duration-fast), background var(--ds-duration-base), box-shadow var(--ds-duration-base);
 }
-.ds-btn:focus-visible { outline: none; box-shadow: var(--ds-focus-ring); }
+.ds-btn:focus-visible { outline: 2px solid transparent; outline-offset: 2px; box-shadow: var(--ds-focus-ring); }
 .ds-btn:active:not(:disabled) { transform: translateY(1px); }
 .ds-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 .ds-btn--sm { height: 36px; padding: 0 var(--ds-space-4); font-size: 14px; }

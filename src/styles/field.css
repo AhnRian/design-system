@@ -15,6 +15,6 @@
   transition: border-color var(--ds-duration-base), box-shadow var(--ds-duration-base);
 }
 .ds-input::placeholder { color: var(--ds-color-fg-subtle); }
-.ds-input:focus-visible { outline: none; border-color: var(--ds-color-focus); box-shadow: var(--ds-focus-ring); }
+.ds-input:focus-visible { outline: 2px solid transparent; outline-offset: 2px; border-color: var(--ds-color-focus); box-shadow: var(--ds-focus-ring); }
 .ds-input[aria-invalid="true"] { border-color: var(--ds-color-danger); }
 .ds-input:disabled { opacity: 0.5; cursor: not-allowed; }

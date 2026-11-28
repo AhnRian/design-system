@@ -9,5 +9,5 @@
   line-height: 1;
   border-radius: var(--ds-radius-sm);
 }
-.ds-stepper__value:focus-visible { outline: none; box-shadow: var(--ds-focus-ring); }
+.ds-stepper__value:focus-visible { outline: 2px solid transparent; outline-offset: 2px; box-shadow: var(--ds-focus-ring); }
 .ds-stepper--disabled { opacity: 0.5; }
