@@ -35,9 +35,6 @@
     "access": "public",
     "provenance": true
   },
-  "engines": {
-    "node": ">=22"
-  },
   "packageManager": "pnpm@9.15.9",
   "scripts": {
     "build": "tsup && node scripts/build-css.mjs",
