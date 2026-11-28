@@ -33,7 +33,9 @@ import { Button, Field, Input, Stepper } from "@black-peach-cake/design-system";
 <html data-ds-theme="light">
 ```
 
-`data-ds-theme`는 `<html>`이 아닌 하위 요소에도 둘 수 있습니다.
+`data-ds-theme`(`light` | `dark`)는 `<html>`이 아닌 하위 요소에도 둘 수 있습니다. 밝은 페이지 안의 일부만 어둡게 하려면 그 요소에 `data-ds-theme="dark"`를 두세요.
+
+`--ds-focus-ring`, `--ds-glass-*` 같은 합성 토큰은 다른 색 토큰을 참조하므로, 테마 속성이 있는 요소에서만 다시 계산됩니다. 하위 요소에서 기본 색(예: `--ds-color-bg`) 하나만 덮어쓰면 합성 토큰은 바뀌지 않으니, 테마 속성을 쓰거나 해당 합성 토큰도 함께 덮어쓰세요.
 
 ```css
 :root {
