@@ -13,5 +13,5 @@
     "types": ["node", "vitest/globals", "@testing-library/jest-dom"],
     "noEmit": true
   },
-  "include": ["src", "tests", "docs", "e2e", "*.ts"]
+  "include": ["src", "tests", "docs", "e2e", "stories", ".storybook", "*.ts"]
 }

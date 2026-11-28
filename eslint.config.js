@@ -6,7 +6,7 @@ import a11y from "eslint-plugin-jsx-a11y";
 import globals from "globals";
 
 export default tseslint.config(
-  { ignores: ["dist", "docs-dist", "node_modules"] },
+  { ignores: ["dist", "docs-dist", "storybook-static", "node_modules"] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {

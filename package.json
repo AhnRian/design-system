@@ -45,8 +45,8 @@
     "smoke": "node scripts/smoke.mjs",
     "check:package": "publint && attw --pack --profile esm-only --exclude-entrypoints ./styles.css ./tokens.css",
     "test:e2e": "playwright test",
-    "demo": "vite docs",
-    "demo:build": "vite build docs --outDir ../docs-dist --emptyOutDir"
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build -o storybook-static"
   },
   "peerDependencies": {
     "react": "^19",
@@ -58,6 +58,9 @@
     "@changesets/cli": "^3.1.0",
     "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.65.1",
+    "@storybook/addon-a11y": "10.6.7",
+    "@storybook/addon-docs": "10.6.7",
+    "@storybook/react-vite": "10.6.7",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.13",
@@ -71,10 +74,12 @@
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-hooks": "^7.1.1",
     "globals": "^17.14.0",
+    "http-server": "14.1.1",
     "jsdom": "^31.0.1",
     "publint": "^0.3.25",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "storybook": "10.6.7",
     "tsup": "^9.0.0",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.74.0",
