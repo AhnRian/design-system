@@ -1,8 +1,8 @@
 import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { join } from "node:path";
 import { contrast } from "./contrast";
 
-const css = readFileSync(resolve(process.cwd(), "src/styles/tokens.css"), "utf8");
+const css = readFileSync(join(import.meta.dirname, "../src/styles/tokens.css"), "utf8");
 
 function block(selectorStart: string): Record<string, string> {
   const start = css.indexOf(selectorStart);
@@ -12,6 +12,10 @@ function block(selectorStart: string): Record<string, string> {
 }
 
 const themes = { dark: block(":root"), light: { ...block(":root"), ...block('[data-ds-theme="light"]') } };
+
+test("light theme redeclares --ds-focus-ring so var() resolves per theme", () => {
+  expect(block('[data-ds-theme="light"]')["--ds-focus-ring"]).toBeDefined();
+});
 
 describe.each(Object.entries(themes))("%s theme", (_name, t) => {
   const bg = t["--ds-color-bg"]!;

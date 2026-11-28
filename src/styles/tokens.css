@@ -76,5 +76,6 @@
   --ds-glass-edge: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 0 0 1px rgba(28, 34, 51, 0.08);
   --ds-glass-fallback: rgba(255, 255, 255, 0.95);
   --ds-shadow-lg: 0 18px 36px rgba(28, 34, 51, 0.14);
+  --ds-focus-ring: 0 0 0 2px var(--ds-color-bg), 0 0 0 4px var(--ds-color-focus);
   color-scheme: light;
 }
