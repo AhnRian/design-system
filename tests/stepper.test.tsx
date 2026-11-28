@@ -67,3 +67,21 @@ test("no axe violations", async () => {
   const { container } = setup();
   await expectNoA11yViolations(container);
 });
+
+test("PageUp/PageDown move by largeStep (default step * 2)", async () => {
+  render(<Stepper label="인원" min={0} max={20} defaultValue={10} />);
+  const sb = screen.getByRole("spinbutton");
+  sb.focus();
+  await userEvent.keyboard("{PageUp}");
+  expect(sb).toHaveAttribute("aria-valuenow", "12");
+  await userEvent.keyboard("{PageDown}{PageDown}");
+  expect(sb).toHaveAttribute("aria-valuenow", "8");
+});
+
+test("largeStep is configurable", async () => {
+  render(<Stepper label="인원" min={0} max={100} defaultValue={50} largeStep={10} />);
+  const sb = screen.getByRole("spinbutton");
+  sb.focus();
+  await userEvent.keyboard("{PageUp}");
+  expect(sb).toHaveAttribute("aria-valuenow", "60");
+});

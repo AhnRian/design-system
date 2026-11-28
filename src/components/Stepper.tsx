@@ -8,6 +8,7 @@ export type StepperProps = {
   min: number;
   max: number;
   step?: number;
+  largeStep?: number;
   value?: number;
   defaultValue?: number;
   onValueChange?: (v: number) => void;
@@ -27,7 +28,7 @@ const Plus = () => (
 );
 
 export function Stepper({
-  label, min, max, step = 1, value, defaultValue, onValueChange, format, valueText,
+  label, min, max, step = 1, largeStep = step * 2, value, defaultValue, onValueChange, format, valueText,
   decrementLabel = "Decrease", incrementLabel = "Increase", disabled = false, className,
 }: StepperProps) {
   const labelId = useId();
@@ -47,6 +48,7 @@ export function Stepper({
     const map: Record<string, number> = {
       ArrowUp: current + step, ArrowRight: current + step,
       ArrowDown: current - step, ArrowLeft: current - step,
+      PageUp: current + largeStep, PageDown: current - largeStep,
       Home: min, End: max,
     };
     const next = map[e.key];

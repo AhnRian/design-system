@@ -47,6 +47,7 @@
     "test:watch": "vitest",
     "smoke": "node scripts/smoke.mjs",
     "check:package": "publint && attw --pack --profile esm-only --exclude-entrypoints ./styles.css ./tokens.css",
+    "test:e2e": "playwright test",
     "demo": "vite docs",
     "demo:build": "vite build docs --outDir ../docs-dist --emptyOutDir"
   },
@@ -56,8 +57,10 @@
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "^0.18.5",
+    "@axe-core/playwright": "^4.14.1",
     "@changesets/cli": "^3.1.0",
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.65.1",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.13",
