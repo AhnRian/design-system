@@ -35,10 +35,12 @@ export function Stepper({
   const [current, setCurrent] = useControllableState({ value, defaultValue: defaultValue ?? min, onChange: onValueChange });
   const [announce, setAnnounce] = useState("");
   const clamp = (n: number) => Math.min(max, Math.max(min, n));
+  // 범위를 벗어난 value/defaultValue도 화면·ARIA·다음 단계 계산에는 범위 안의 값으로 쓴다.
+  const shown = clamp(current);
 
   const commit = (next: number) => {
     const v = clamp(next);
-    if (v === current) return;
+    if (v === shown) return;
     setCurrent(v);
     setAnnounce(valueText ? valueText(v) : String(v));
   };
@@ -46,9 +48,9 @@ export function Stepper({
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     if (disabled) return;
     const map: Record<string, number> = {
-      ArrowUp: current + step, ArrowRight: current + step,
-      ArrowDown: current - step, ArrowLeft: current - step,
-      PageUp: current + largeStep, PageDown: current - largeStep,
+      ArrowUp: shown + step, ArrowRight: shown + step,
+      ArrowDown: shown - step, ArrowLeft: shown - step,
+      PageUp: shown + largeStep, PageDown: shown - largeStep,
       Home: min, End: max,
     };
     const next = map[e.key];
@@ -63,7 +65,7 @@ export function Stepper({
       <div className="ds-stepper__row">
         <IconButton
           aria-label={decrementLabel} icon={<Minus />} size="sm" tabIndex={-1}
-          disabled={disabled || current <= min} onClick={() => commit(current - step)}
+          disabled={disabled || shown <= min} onClick={() => commit(shown - step)}
         />
         <div
           role="spinbutton"
@@ -71,17 +73,17 @@ export function Stepper({
           aria-labelledby={labelId}
           aria-valuemin={min}
           aria-valuemax={max}
-          aria-valuenow={current}
-          aria-valuetext={valueText?.(current)}
+          aria-valuenow={shown}
+          aria-valuetext={valueText?.(shown)}
           aria-disabled={disabled || undefined}
           className="ds-stepper__value"
           onKeyDown={onKeyDown}
         >
-          {format ? format(current) : current}
+          {format ? format(shown) : shown}
         </div>
         <IconButton
           aria-label={incrementLabel} icon={<Plus />} size="sm" tabIndex={-1}
-          disabled={disabled || current >= max} onClick={() => commit(current + step)}
+          disabled={disabled || shown >= max} onClick={() => commit(shown + step)}
         />
       </div>
       <span className="ds-visually-hidden" aria-live="polite">{announce}</span>

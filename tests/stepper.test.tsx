@@ -85,3 +85,33 @@ test("largeStep is configurable", async () => {
   await userEvent.keyboard("{PageUp}");
   expect(sb).toHaveAttribute("aria-valuenow", "60");
 });
+
+test("out-of-range defaultValue is shown clamped to max", async () => {
+  setup({ defaultValue: 20 });
+  const sb = screen.getByRole("spinbutton");
+  expect(sb).toHaveAttribute("aria-valuenow", "8");
+  expect(sb).toHaveTextContent("8");
+  expect(screen.getByRole("button", { name: "Increase" })).toBeDisabled();
+  await userEvent.click(screen.getByRole("button", { name: "Decrease" }));
+  expect(sb).toHaveAttribute("aria-valuenow", "7");
+});
+
+test("controlled value below min is shown as min", () => {
+  render(<Stepper label="인원" min={2} max={8} value={0} valueText={(v) => `${v}명`} />);
+  const sb = screen.getByRole("spinbutton");
+  expect(sb).toHaveAttribute("aria-valuenow", "2");
+  expect(sb).toHaveAttribute("aria-valuetext", "2명");
+  expect(screen.getByRole("button", { name: "Decrease" })).toBeDisabled();
+});
+
+test("disabled stepper ignores keys and disables both buttons", async () => {
+  const onValueChange = vi.fn();
+  setup({ disabled: true, onValueChange });
+  const sb = screen.getByRole("spinbutton");
+  sb.focus();
+  await userEvent.keyboard("{ArrowUp}");
+  expect(sb).toHaveAttribute("aria-valuenow", "4");
+  expect(onValueChange).not.toHaveBeenCalled();
+  expect(screen.getByRole("button", { name: "Increase" })).toBeDisabled();
+  expect(screen.getByRole("button", { name: "Decrease" })).toBeDisabled();
+});

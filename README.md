@@ -51,7 +51,7 @@ import { Button, Field, Input, Stepper } from "@black-peach-cake/design-system";
 | --- | --- |
 | `Button`, `IconButton` | `variant` primary·ghost·subtle, `size` sm·md·lg, `loading`. IconButton은 `aria-label` 필수 |
 | `Field`, `Input` | label·hint·error를 `aria-describedby`/`aria-invalid`로 자동 연결 |
-| `Stepper` | `role="spinbutton"`, 화살표·Home·End, 경계 비활성, 값 변경 안내 |
+| `Stepper` | `role="spinbutton"`, 화살표·Home·End, 경계 비활성, 값 변경 안내. 범위 밖 값은 `min`~`max`로 잘라 보여 줌 |
 | `Tag`, `StatusDot` | 상태 표시. StatusDot은 글자 라벨 필수 |
 | `Avatar`, `AvatarGroup` | 이미지 실패·안전하지 않은 URL이면 이니셜, `+N` 표시 |
 | `GlassCard` | blur 미지원·투명도 줄이기 설정에서는 불투명 배경 |
