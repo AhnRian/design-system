@@ -12,4 +12,3 @@ export { Modal, type ModalProps } from "./components/Modal";
 export { Bokeh } from "./effects/Bokeh";
 export type { EffectProps } from "./effects/types";
 export { Twinkle } from "./effects/Twinkle";
-export { Snowfall } from "./effects/Snowfall";

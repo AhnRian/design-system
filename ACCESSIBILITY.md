@@ -15,7 +15,7 @@
 | AvatarGroup | — | `role="group"` + `aria-label` | — | `+N`은 `role="img"` + `aria-label` |
 | StatusDot | — (WCAG 1.4.1) | 텍스트 라벨 필수 | — | 점은 `aria-hidden`, 색만으로 상태를 전달하지 않음 |
 | Tag | — | `<span>` 텍스트 | — | — |
-| Bokeh, Twinkle, Snowfall | — (WCAG 2.3.3) | 장식 | — | `aria-hidden="true"`, `prefers-reduced-motion`에서 정지 |
+| Bokeh, Twinkle | — (WCAG 2.3.3) | 장식 | — | `aria-hidden="true"`, `prefers-reduced-motion`에서 정지 |
 
 ## 자동 검사
 

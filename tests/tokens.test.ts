@@ -17,12 +17,6 @@ test('dark theme is also selectable with [data-ds-theme="dark"] (dark island ins
   expect(css).toMatch(/^:root,\s*\[data-ds-theme="dark"\]\s*\{/m);
 });
 
-test("snowflakes use the --ds-color-snow token, not a hardcoded color", () => {
-  const fx = readFileSync(join(import.meta.dirname, "../src/styles/effects.css"), "utf8");
-  const flake = fx.slice(fx.indexOf(".ds-snow__flake"), fx.indexOf("}", fx.indexOf(".ds-snow__flake")));
-  expect(flake).toContain("var(--ds-color-snow)");
-});
-
 test("light theme redeclares --ds-focus-ring so var() resolves per theme", () => {
   expect(block('[data-ds-theme="light"]')["--ds-focus-ring"]).toBeDefined();
 });
@@ -41,9 +35,6 @@ describe.each(Object.entries(themes))("%s theme", (_name, t) => {
   });
   test("bulb dot on bg ≥ 3:1 (non-text, WCAG 1.4.11)", () => {
     expect(contrast(t["--ds-color-bulb"]!, bg)).toBeGreaterThanOrEqual(3);
-  });
-  test("snowflake on bg ≥ 3:1 (non-text)", () => {
-    expect(contrast(t["--ds-color-snow"]!, bg)).toBeGreaterThanOrEqual(3);
   });
   test("glow tag text on bulb ≥ 4.5:1", () => {
     // tag.css: .ds-tag--glow의 글자색은 var(--ds-color-on-bulb).

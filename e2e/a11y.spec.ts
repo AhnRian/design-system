@@ -76,9 +76,10 @@ test("error message is announced and linked", async ({ page }) => {
   await expect(input).toHaveAccessibleDescription(/20자 이하로 입력해 주세요/);
 });
 
-test("snow is hidden when reduced motion is requested", async ({ page }) => {
-  await expect(page.locator(".ds-snow")).toHaveCount(1);
-  await expect(page.locator(".ds-snow")).toBeHidden();
+test("twinkle animation stops when reduced motion is requested", async ({ page }) => {
+  const star = page.locator(".ds-twinkle__star").first();
+  await expect(star).toBeAttached();
+  expect(await star.evaluate((el) => getComputedStyle(el).animationName)).toBe("none");
 });
 
 test("modal: backdrop click closes, drag from an input to the backdrop does not", async ({ page }) => {

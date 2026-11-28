@@ -58,7 +58,7 @@ import { Button, Field, Input, Stepper } from "@black-peach-cake/design-system";
 | `Avatar`, `AvatarGroup` | 이미지 실패·안전하지 않은 URL이면 이니셜, `+N` 표시 |
 | `GlassCard` | blur 미지원·투명도 줄이기 설정에서는 불투명 배경 |
 | `Modal` | 네이티브 `<dialog>`, Esc·배경 클릭 닫기(누름·뗌이 모두 패널 바깥일 때만), 포커스 복원(열린 채 언마운트돼도) |
-| `Bokeh`, `Twinkle`, `Snowfall` | 장식용(`aria-hidden`), `seed`로 SSR과 같은 위치, 동작 줄이기 시 정지. 부모 요소에 `position: relative` 필요 |
+| `Bokeh`, `Twinkle` | 장식용(`aria-hidden`), `seed`로 SSR과 같은 위치, 동작 줄이기 시 정지. 부모 요소에 `position: relative` 필요 |
 
 `Field` 안의 `Input`은 항상 `Field`의 id를 씁니다. id를 지정하려면 `<Field id="...">`를 쓰세요.
 
@@ -66,7 +66,7 @@ import { Button, Field, Input, Stepper } from "@black-peach-cake/design-system";
 
 - `Field`의 `id`는 바깥 `div`가 아니라 안쪽 컨트롤의 id입니다.
 - `Modal`은 `<dialog>`에 전달합니다. `open`·`onClose`·`onCancel`은 `open`·`onOpenChange`로 다루고, `onClick`·`onPointerDown`은 사용자 핸들러를 먼저 부른 뒤 배경 클릭 판정을 합니다.
-- 효과(`Bokeh`·`Twinkle`·`Snowfall`)는 `aria-hidden="true"`를 덮어쓸 수 없습니다.
+- 효과(`Bokeh`·`Twinkle`)는 `aria-hidden="true"`를 덮어쓸 수 없습니다.
 
 화면 낭독기 문구는 영어가 기본입니다. `decrementLabel`, `incrementLabel`, `closeLabel`, `formatMore`, `valueText`로 바꾸세요.
 

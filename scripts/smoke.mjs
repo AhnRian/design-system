@@ -11,7 +11,7 @@ const js = readFileSync(new URL("../dist/index.js", import.meta.url), "utf8");
 if (!js.startsWith('"use client"')) throw new Error('missing "use client" banner');
 
 const css = readFileSync(new URL("../dist/styles.css", import.meta.url), "utf8");
-for (const cls of [".ds-btn", ".ds-input", ".ds-modal", ".ds-snow__flake", "--ds-color-bg"]) {
+for (const cls of [".ds-btn", ".ds-input", ".ds-modal", ".ds-twinkle__star", "--ds-color-bg"]) {
   if (!css.includes(cls)) throw new Error(`styles.css missing ${cls}`);
 }
 console.log("smoke ok");

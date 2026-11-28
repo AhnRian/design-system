@@ -11,13 +11,6 @@
   border-radius: 50%; background: var(--ds-color-bulb);
   animation: ds-twinkle var(--ds-fx-dur) ease-in-out var(--ds-fx-delay) infinite;
 }
-.ds-snow__flake {
-  position: absolute; top: -10px; left: var(--ds-fx-x); width: var(--ds-fx-size); height: var(--ds-fx-size);
-  border-radius: 50%; background: var(--ds-color-snow); opacity: var(--ds-fx-o);
-  animation: ds-fall var(--ds-fx-dur) linear var(--ds-fx-delay) infinite; will-change: transform;
-}
-@keyframes ds-fall { to { transform: translate3d(var(--ds-fx-drift), calc(100vh + 20px), 0); } }
 @media (prefers-reduced-motion: reduce) {
-  .ds-snow { display: none; }
   .ds-twinkle__star { animation: none; }
 }

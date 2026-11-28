@@ -12,7 +12,7 @@ import "../src/styles/modal.css";
 import "../src/styles/effects.css";
 import "./demo.css";
 import {
-  Avatar, AvatarGroup, Bokeh, Button, Field, GlassCard, Input, Modal, Snowfall, StatusDot, Stepper, Tag, Twinkle,
+  Avatar, AvatarGroup, Bokeh, Button, Field, GlassCard, Input, Modal, StatusDot, Stepper, Tag, Twinkle,
 } from "../src";
 
 function App() {
@@ -23,7 +23,7 @@ function App() {
   const error = name.length > 20 ? "20자 이하로 입력해 주세요" : undefined;
   return (
     <main className="ds-root demo" data-ds-theme={theme}>
-      <Bokeh /><Twinkle /><Snowfall count={40} />
+      <Bokeh /><Twinkle />
       <div className="demo__inner">
         <h1>design-system</h1>
         <div className="demo__row">

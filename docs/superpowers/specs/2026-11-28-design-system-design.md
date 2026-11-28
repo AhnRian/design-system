@@ -11,9 +11,9 @@ merry-christmas(nacho) 서비스의 "밤거리 전구" 디자인에서 서비스
 
 - 토큰: 밤하늘 배경, 와인·골드·크림 색, 글씨체(본문·손글씨·세리프), 간격, 둥글기, 그림자, 빛번짐, 포커스 링. 어두운 테마(기본)와 밝은 테마.
 - 컴포넌트: Button, IconButton, Field, Input, Tag, StatusDot, Avatar, AvatarGroup, Stepper, GlassCard, Modal
-- 배경 효과: Bokeh, Twinkle, Snowfall
+- 배경 효과: Bokeh, Twinkle
 
-**제외 (nacho에 남김)**: 카드 위 눈 쌓임, 크레용 그림, 리본, 낙서, 전구 줄, 방 카드·초대장 화면 조합, 카카오 같은 브랜드 버튼 색
+**제외 (nacho에 남김)**: 내리는 눈(Snowfall), 카드 위 눈 쌓임, 크레용 그림, 리본, 낙서, 전구 줄, 방 카드·초대장 화면 조합, 카카오 같은 브랜드 버튼 색
 
 ## 구조
 
