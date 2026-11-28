@@ -3,7 +3,7 @@ import { cx } from "../internal/cx";
 import { mulberry32 } from "../internal/random";
 import type { EffectProps } from "./types";
 
-export function Bokeh({ count = 14, seed = 1, warm = true, className }: EffectProps & { warm?: boolean }) {
+export function Bokeh({ count = 14, seed = 1, warm = true, className, ...rest }: EffectProps & { warm?: boolean }) {
   const dots = useMemo(() => {
     const r = mulberry32(seed);
     return Array.from({ length: count }, () => ({
@@ -14,7 +14,7 @@ export function Bokeh({ count = 14, seed = 1, warm = true, className }: EffectPr
     }));
   }, [count, seed]);
   return (
-    <div aria-hidden="true" className={cx("ds-fx", "ds-bokeh", warm && "ds-bokeh--warm", className)}>
+    <div {...rest} aria-hidden="true" className={cx("ds-fx", "ds-bokeh", warm && "ds-bokeh--warm", className)}>
       {dots.map((s, i) => <span key={i} className="ds-bokeh__dot" style={s as CSSProperties} />)}
     </div>
   );

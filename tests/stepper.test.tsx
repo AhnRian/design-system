@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { createRef, useState } from "react";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Stepper } from "../src";
@@ -114,4 +114,14 @@ test("disabled stepper ignores keys and disables both buttons", async () => {
   expect(onValueChange).not.toHaveBeenCalled();
   expect(screen.getByRole("button", { name: "Increase" })).toBeDisabled();
   expect(screen.getByRole("button", { name: "Decrease" })).toBeDisabled();
+});
+
+test("Stepper passes HTML attributes and ref to the root div", () => {
+  const ref = createRef<HTMLDivElement>();
+  const { container } = render(<Stepper ref={ref} label="인원" min={0} max={3} id="stp" data-testid="stp" className="x" />);
+  const root = container.firstElementChild!;
+  expect(ref.current).toBe(root);
+  expect(root).toHaveAttribute("id", "stp");
+  expect(root).toHaveAttribute("data-testid", "stp");
+  expect(root).toHaveClass("ds-stepper", "x");
 });

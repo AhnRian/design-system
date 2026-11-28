@@ -1,4 +1,4 @@
-import { createContext, useContext, useId, type ReactNode } from "react";
+import { createContext, useContext, useId, type ComponentPropsWithRef, type ReactNode } from "react";
 import { cx } from "../internal/cx";
 
 type FieldContextValue = { id: string; describedBy?: string; invalid: boolean; required?: boolean };
@@ -8,24 +8,24 @@ export function useFieldControl(): FieldContextValue | null {
   return useContext(FieldContext);
 }
 
-export type FieldProps = {
+export type FieldProps = Omit<ComponentPropsWithRef<"div">, "children" | "id"> & {
   label: ReactNode;
   hint?: ReactNode;
   error?: ReactNode;
   required?: boolean;
+  /** 안쪽 컨트롤(Input)의 id. 바깥 div에는 붙지 않는다. */
   id?: string;
-  className?: string;
   children: ReactNode;
 };
 
-export function Field({ label, hint, error, required, id: idProp, className, children }: FieldProps) {
+export function Field({ label, hint, error, required, id: idProp, className, children, ...rest }: FieldProps) {
   const autoId = useId();
   const id = idProp ?? autoId;
   const hintId = hint ? `${id}-hint` : undefined;
   const errorId = error ? `${id}-error` : undefined;
   const describedBy = cx(hintId, errorId) || undefined;
   return (
-    <div className={cx("ds-field", className)}>
+    <div {...rest} className={cx("ds-field", className)}>
       <label htmlFor={id} className="ds-field__label">
         {label}
         {required && <span className="ds-field__required" aria-hidden="true"> *</span>}

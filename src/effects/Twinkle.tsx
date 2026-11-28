@@ -3,7 +3,7 @@ import { cx } from "../internal/cx";
 import { mulberry32 } from "../internal/random";
 import type { EffectProps } from "./types";
 
-export function Twinkle({ count = 30, seed = 1, className }: EffectProps) {
+export function Twinkle({ count = 30, seed = 1, className, ...rest }: EffectProps) {
   const stars = useMemo(() => {
     const r = mulberry32(seed);
     return Array.from({ length: count }, () => ({
@@ -15,7 +15,7 @@ export function Twinkle({ count = 30, seed = 1, className }: EffectProps) {
     }));
   }, [count, seed]);
   return (
-    <div aria-hidden="true" className={cx("ds-fx", "ds-twinkle", className)}>
+    <div {...rest} aria-hidden="true" className={cx("ds-fx", "ds-twinkle", className)}>
       {stars.map((s, i) => <span key={i} className="ds-twinkle__star" style={s as CSSProperties} />)}
     </div>
   );

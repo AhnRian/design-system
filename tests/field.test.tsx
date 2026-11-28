@@ -94,3 +94,16 @@ test("className is passed through on Input and Field", () => {
   expect(container.querySelector(".ds-field")).toHaveClass("field-x");
   expect(screen.getByLabelText("이름")).toHaveClass("ds-input", "input-x");
 });
+
+test("Field passes HTML attributes and ref to the root div; id stays the control id", () => {
+  const ref = createRef<HTMLDivElement>();
+  const { container } = render(
+    <Field ref={ref} label="이름" id="ctl" data-testid="fld" title="t"><Input /></Field>,
+  );
+  const root = container.querySelector(".ds-field")!;
+  expect(ref.current).toBe(root);
+  expect(root).toHaveAttribute("data-testid", "fld");
+  expect(root).toHaveAttribute("title", "t");
+  expect(root).not.toHaveAttribute("id");
+  expect(screen.getByLabelText("이름")).toHaveAttribute("id", "ctl");
+});

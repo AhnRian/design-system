@@ -1,9 +1,9 @@
-import { useId, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useId, useState, type ComponentPropsWithRef, type KeyboardEvent, type ReactNode } from "react";
 import { cx } from "../internal/cx";
 import { useControllableState } from "../internal/use-controllable";
 import { IconButton } from "./IconButton";
 
-export type StepperProps = {
+export type StepperProps = Omit<ComponentPropsWithRef<"div">, "children" | "defaultValue" | "onChange"> & {
   label: string;
   min: number;
   max: number;
@@ -17,7 +17,6 @@ export type StepperProps = {
   decrementLabel?: string;
   incrementLabel?: string;
   disabled?: boolean;
-  className?: string;
 };
 
 const Minus = () => (
@@ -29,7 +28,7 @@ const Plus = () => (
 
 export function Stepper({
   label, min, max, step = 1, largeStep = step * 2, value, defaultValue, onValueChange, format, valueText,
-  decrementLabel = "Decrease", incrementLabel = "Increase", disabled = false, className,
+  decrementLabel = "Decrease", incrementLabel = "Increase", disabled = false, className, ...rest
 }: StepperProps) {
   const labelId = useId();
   const [current, setCurrent] = useControllableState({ value, defaultValue: defaultValue ?? min, onChange: onValueChange });
@@ -60,7 +59,7 @@ export function Stepper({
   };
 
   return (
-    <div className={cx("ds-stepper", disabled && "ds-stepper--disabled", className)}>
+    <div {...rest} className={cx("ds-stepper", disabled && "ds-stepper--disabled", className)}>
       <span id={labelId} className="ds-stepper__label">{label}</span>
       <div className="ds-stepper__row">
         <IconButton

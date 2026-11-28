@@ -1,3 +1,4 @@
+import { createRef } from "react";
 import { render } from "@testing-library/react";
 import { renderToString } from "react-dom/server";
 import { Bokeh, Snowfall, Twinkle } from "../src";
@@ -23,4 +24,18 @@ test("effect items use --ds-fx- prefixed custom properties", () => {
   const style = container.querySelector<HTMLElement>(".ds-bokeh__dot")!.getAttribute("style")!;
   expect(style).toContain("--ds-fx-x");
   expect(style).not.toMatch(/(^|[;\s])--x:/);
+});
+
+test.each([
+  ["Bokeh", Bokeh],
+  ["Twinkle", Twinkle],
+  ["Snowfall", Snowfall],
+] as const)("%s passes HTML attributes and ref to the root, keeping aria-hidden", (_n, Comp) => {
+  const ref = createRef<HTMLDivElement>();
+  const { container } = render(<Comp ref={ref} count={1} id="fx" data-testid="fx" aria-hidden={false} />);
+  const root = container.firstElementChild!;
+  expect(ref.current).toBe(root);
+  expect(root).toHaveAttribute("id", "fx");
+  expect(root).toHaveAttribute("data-testid", "fx");
+  expect(root).toHaveAttribute("aria-hidden", "true");
 });

@@ -62,6 +62,12 @@ import { Button, Field, Input, Stepper } from "@black-peach-cake/design-system";
 
 `Field` 안의 `Input`은 항상 `Field`의 id를 씁니다. id를 지정하려면 `<Field id="...">`를 쓰세요.
 
+모든 컴포넌트는 `ref`(React 19 ref-as-prop), `className`과 HTML 기본 속성(`id`, `data-*`, `style` 등)을 바깥 요소에 전달합니다. 예외는 다음과 같습니다.
+
+- `Field`의 `id`는 바깥 `div`가 아니라 안쪽 컨트롤의 id입니다.
+- `Modal`은 `<dialog>`에 전달합니다. `open`·`onClose`·`onCancel`은 `open`·`onOpenChange`로 다루고, `onClick`·`onPointerDown`은 사용자 핸들러를 먼저 부른 뒤 배경 클릭 판정을 합니다.
+- 효과(`Bokeh`·`Twinkle`·`Snowfall`)는 `aria-hidden="true"`를 덮어쓸 수 없습니다.
+
 화면 낭독기 문구는 영어가 기본입니다. `decrementLabel`, `incrementLabel`, `closeLabel`, `formatMore`, `valueText`로 바꾸세요.
 
 ## 접근성

@@ -3,7 +3,7 @@ import { cx } from "../internal/cx";
 import { mulberry32 } from "../internal/random";
 import type { EffectProps } from "./types";
 
-export function Snowfall({ count = 60, seed = 1, className }: EffectProps) {
+export function Snowfall({ count = 60, seed = 1, className, ...rest }: EffectProps) {
   const flakes = useMemo(() => {
     const r = mulberry32(seed);
     return Array.from({ length: count }, () => ({
@@ -16,7 +16,7 @@ export function Snowfall({ count = 60, seed = 1, className }: EffectProps) {
     }));
   }, [count, seed]);
   return (
-    <div aria-hidden="true" className={cx("ds-fx", "ds-snow", className)}>
+    <div {...rest} aria-hidden="true" className={cx("ds-fx", "ds-snow", className)}>
       {flakes.map((s, i) => <span key={i} className="ds-snow__flake" style={s as CSSProperties} />)}
     </div>
   );

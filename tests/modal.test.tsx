@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { createRef, useState } from "react";
 import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Button, Modal } from "../src";
@@ -119,4 +119,25 @@ test("no axe violations when open", async () => {
   const { container } = render(<Demo />);
   await userEvent.click(screen.getByRole("button", { name: "열기" }));
   await expectNoA11yViolations(container);
+});
+
+test("Modal passes HTML attributes and ref to the <dialog> and composes onClick/onPointerDown", async () => {
+  const ref = createRef<HTMLDialogElement>();
+  const onClick = vi.fn();
+  const onPointerDown = vi.fn();
+  const onOpenChange = vi.fn();
+  render(
+    <Modal ref={ref} open onOpenChange={onOpenChange} title="t" id="dlg" data-testid="dlg" onClick={onClick} onPointerDown={onPointerDown} />,
+  );
+  const dialog = screen.getByRole("dialog");
+  expect(ref.current).toBe(dialog);
+  expect(dialog).toHaveAttribute("id", "dlg");
+  expect(dialog).toHaveAttribute("data-testid", "dlg");
+  expect(dialog).toHaveAttribute("aria-labelledby");
+  mockPanelRect(dialog);
+  fireEvent.pointerDown(dialog, { clientX: 10, clientY: 10 });
+  fireEvent.click(dialog, { clientX: 10, clientY: 10 });
+  expect(onPointerDown).toHaveBeenCalledTimes(1);
+  expect(onClick).toHaveBeenCalledTimes(1);
+  expect(onOpenChange).toHaveBeenCalledWith(false);
 });
