@@ -1,0 +1,21 @@
+.ds-glass {
+  position: relative;
+  border-radius: var(--ds-radius-xl);
+  background: var(--ds-glass-fallback);
+  box-shadow: var(--ds-glass-edge), var(--ds-shadow-lg);
+  color: var(--ds-color-fg);
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .ds-glass {
+    background: var(--ds-glass-bg);
+    -webkit-backdrop-filter: var(--ds-glass-blur);
+    backdrop-filter: var(--ds-glass-blur);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .ds-glass { background: var(--ds-glass-fallback); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+.ds-glass--pad-none { padding: 0; }
+.ds-glass--pad-sm { padding: var(--ds-space-3); }
+.ds-glass--pad-md { padding: var(--ds-space-5); }
+.ds-glass--pad-lg { padding: var(--ds-space-8); }
