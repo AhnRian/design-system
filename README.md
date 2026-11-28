@@ -74,7 +74,7 @@ import { Button, Field, Input, Stepper } from "@black-peach-cake/design-system";
 - 라이브러리는 HTML 문자열을 DOM에 넣지 않습니다(`dangerouslySetInnerHTML` 미사용, 린트로 금지).
 - `Avatar`의 `src`는 http(s), blob, 상대 경로, 래스터 `data:image`만 허용합니다.
 - `Input`의 `maxLength`·`pattern` 같은 클라이언트 검증은 편의 기능입니다. 서버 검증을 대신하지 않습니다.
-- 모든 버전은 GitHub Actions에서 provenance 서명과 함께 배포됩니다. `npm audit signatures`로 확인할 수 있습니다.
+- 배포는 GitHub Actions에서 npm provenance 서명과 함께 하도록 준비 중입니다(`publishConfig.provenance`). 첫 배포 후 `npm audit signatures`로 확인할 수 있습니다.
 
 취약점 제보는 [SECURITY.md](./SECURITY.md)를 보세요.
 

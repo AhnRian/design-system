@@ -12,5 +12,5 @@
 ## 공급망
 
 - 런타임 의존성이 없습니다.
-- 배포는 GitHub Actions에서만 이루어지며 npm provenance로 출처가 서명됩니다.
+- 배포는 GitHub Actions에서 npm provenance 서명과 함께 하도록 준비 중입니다(첫 배포 전).
 - 개발 의존성과 GitHub Actions는 Dependabot이 점검합니다.
