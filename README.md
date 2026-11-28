@@ -1,0 +1,87 @@
+# @black-peach-cake/design-system
+
+밤하늘과 전구 불빛에서 가져온 React 디자인 시스템. 유리 표면, 접근성을 갖춘 폼 컨트롤, 배경 효과를 제공합니다.
+
+- 런타임 의존성 0개 · React 19 · SSR(Next.js App Router) 지원
+- CSS 변수로 테마를 덮어쓸 수 있음 · 어두운/밝은 테마 내장
+- WCAG AA 대비, 키보드 조작, 화면 낭독기 지원
+
+데모: https://ahnrian.github.io/design-system/
+
+## 설치
+
+```bash
+pnpm add @black-peach-cake/design-system
+```
+
+```tsx
+import "@black-peach-cake/design-system/styles.css";
+import { Button, Field, Input, Stepper } from "@black-peach-cake/design-system";
+
+<div className="ds-root">
+  <Field label="방 이름" hint="최대 20자"><Input maxLength={20} /></Field>
+  <Stepper label="전체 인원" min={2} max={8} defaultValue={4} />
+  <Button>만들기</Button>
+</div>
+```
+
+글꼴(Noto Sans KR, Nanum Pen Script, Cormorant Garamond)은 포함하지 않습니다. 필요하면 직접 불러오거나 `--ds-font-*` 변수를 바꾸세요.
+
+## 테마
+
+```html
+<html data-ds-theme="light">
+```
+
+`data-ds-theme`는 `<html>`이 아닌 하위 요소에도 둘 수 있습니다.
+
+```css
+:root {
+  --ds-color-accent: #1f5f8b;
+  --ds-color-accent-strong: #174a6c;
+  --ds-radius-xl: 12px;
+}
+```
+
+토큰만 쓰려면 `@black-peach-cake/design-system/tokens.css`를 불러오세요.
+
+## 컴포넌트
+
+| 컴포넌트 | 설명 |
+| --- | --- |
+| `Button`, `IconButton` | `variant` primary·ghost·subtle, `size` sm·md·lg, `loading`. IconButton은 `aria-label` 필수 |
+| `Field`, `Input` | label·hint·error를 `aria-describedby`/`aria-invalid`로 자동 연결 |
+| `Stepper` | `role="spinbutton"`, 화살표·Home·End, 경계 비활성, 값 변경 안내 |
+| `Tag`, `StatusDot` | 상태 표시. StatusDot은 글자 라벨 필수 |
+| `Avatar`, `AvatarGroup` | 이미지 실패·안전하지 않은 URL이면 이니셜, `+N` 표시 |
+| `GlassCard` | blur 미지원·투명도 줄이기 설정에서는 불투명 배경 |
+| `Modal` | 네이티브 `<dialog>`, Esc·배경 클릭 닫기, 포커스 복원 |
+| `Bokeh`, `Twinkle`, `Snowfall` | 장식용(`aria-hidden`), `seed`로 SSR과 같은 위치, 동작 줄이기 시 정지. 부모 요소에 `position: relative` 필요 |
+
+`Field` 안의 `Input`은 항상 `Field`의 id를 씁니다. id를 지정하려면 `<Field id="...">`를 쓰세요.
+
+화면 낭독기 문구는 영어가 기본입니다. `decrementLabel`, `incrementLabel`, `closeLabel`, `formatMore`, `valueText`로 바꾸세요.
+
+## 접근성
+
+- 모든 컴포넌트는 axe-core 검사를 통과하도록 테스트합니다.
+- 토큰의 글자색 대비는 테스트로 WCAG AA(4.5:1)를 보장합니다. 색을 덮어쓸 때는 대비를 직접 확인하세요.
+- 애니메이션은 `prefers-reduced-motion`, 유리 효과는 `prefers-reduced-transparency`를 따릅니다.
+- 컴포넌트별 ARIA 패턴과 키보드 조작은 [ACCESSIBILITY.md](./ACCESSIBILITY.md)에 있습니다. Chromium·WebKit 실제 브라우저에서 axe 검사(색 대비 포함)를 CI로 돌립니다.
+
+## 보안
+
+- 라이브러리는 HTML 문자열을 DOM에 넣지 않습니다(`dangerouslySetInnerHTML` 미사용, 린트로 금지).
+- `Avatar`의 `src`는 http(s), blob, 상대 경로, 래스터 `data:image`만 허용합니다.
+- `Input`의 `maxLength`·`pattern` 같은 클라이언트 검증은 편의 기능입니다. 서버 검증을 대신하지 않습니다.
+- 모든 버전은 GitHub Actions에서 provenance 서명과 함께 배포됩니다. `npm audit signatures`로 확인할 수 있습니다.
+
+취약점 제보는 [SECURITY.md](./SECURITY.md)를 보세요.
+
+## 버전 정책
+
+[Semantic Versioning](https://semver.org/)을 따릅니다. 0.x 동안 깨지는 변경은 minor 버전에서 일어나며 [CHANGELOG](./CHANGELOG.md)에 적습니다.
+
+## 라이선스
+
+MIT
