@@ -25,4 +25,4 @@ jobs:
           commit: "chore: release"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }} # 첫 배포 후 Trusted Publishing으로 바꾸면 이 줄과 시크릿을 지운다
+          # npm 토큰 없음: npm Trusted Publishing(OIDC)으로 이 워크플로에서만 배포된다.
