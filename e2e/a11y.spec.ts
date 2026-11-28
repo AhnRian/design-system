@@ -4,6 +4,18 @@ import AxeBuilder from "@axe-core/playwright";
 const axe = (page: Page) =>
   new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).exclude(".ds-fx");
 
+/** Storybook a11y 애드온이 스토리 렌더 직후 axe를 돌리는 경우(WebKit에서 간헐적)와 겹치면 잠깐 기다렸다 다시 실행한다. */
+async function analyze(builder: AxeBuilder, page: Page) {
+  for (let attempt = 0; ; attempt++) {
+    try {
+      return await builder.analyze();
+    } catch (e) {
+      if (attempt >= 4 || !String(e).includes("Axe is already running")) throw e;
+      await page.waitForTimeout(400);
+    }
+  }
+}
+
 type Theme = "dark" | "light";
 
 /** Storybook 스토리 iframe을 직접 연다. 테마는 툴바 전역값(globals=theme:...)으로 지정하고, a11y 애드온의 자동 axe 실행은 꺼서(a11y.manual) 테스트의 axe와 겹치지 않게 한다. */
@@ -34,7 +46,7 @@ for (const theme of ["dark", "light"] as const) {
   for (const id of STORIES) {
     test(`${id} (${theme}) has no axe violations (incl. color contrast)`, async ({ page }) => {
       await openStory(page, id, theme);
-      const { violations } = await axe(page).analyze();
+      const { violations } = await analyze(axe(page), page);
       expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
     });
   }
@@ -84,7 +96,7 @@ test("modal traps focus, closes with Escape and restores focus", async ({ page }
     if (info.desc) visited.add(info.desc);
   }
   expect(visited.size).toBeGreaterThanOrEqual(2);
-  const { violations } = await axe(page).include("dialog").analyze();
+  const { violations } = await analyze(axe(page).include("dialog"), page);
   expect(violations).toEqual([]);
   await page.keyboard.press("Escape");
   await expect(dialog).toBeHidden();
