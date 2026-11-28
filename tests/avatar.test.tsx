@@ -103,3 +103,31 @@ test("AvatarGroup passes HTML attributes and ref to the div", () => {
   expect(group).toHaveClass("ds-avatar-group", "extra");
   expect(ref.current).toBe(group);
 });
+
+test("image that already failed before hydration (complete, naturalWidth 0) falls back to initials", () => {
+  const proto = HTMLImageElement.prototype;
+  const complete = Object.getOwnPropertyDescriptor(proto, "complete");
+  const naturalWidth = Object.getOwnPropertyDescriptor(proto, "naturalWidth");
+  Object.defineProperty(proto, "complete", { configurable: true, get: () => true });
+  Object.defineProperty(proto, "naturalWidth", { configurable: true, get: () => 0 });
+  try {
+    const { container } = render(<Avatar name="Min Ji" src="https://example.com/broken.png" />);
+    expect(container.querySelector("img")).toBeNull();
+    expect(screen.getByRole("img", { name: "Min Ji" })).toHaveTextContent("MJ");
+  } finally {
+    if (complete) Object.defineProperty(proto, "complete", complete);
+    else delete (proto as unknown as Record<string, unknown>).complete;
+    if (naturalWidth) Object.defineProperty(proto, "naturalWidth", naturalWidth);
+    else delete (proto as unknown as Record<string, unknown>).naturalWidth;
+  }
+});
+
+test("AvatarGroup treats a negative max as 0", () => {
+  render(
+    <AvatarGroup label="참여자" max={-1}>
+      <Avatar name="가" /><Avatar name="나" /><Avatar name="다" />
+    </AvatarGroup>,
+  );
+  expect(screen.getAllByRole("img")).toHaveLength(1);
+  expect(screen.getByRole("img", { name: "3 more" })).toHaveTextContent("+3");
+});

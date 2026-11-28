@@ -21,7 +21,7 @@ export function AvatarGroup({
   const items = Children.toArray(children).map((child) =>
     isValidElement<{ size?: string }>(child) && child.props.size === undefined ? cloneElement(child, { size }) : child,
   );
-  const shown = items.slice(0, max);
+  const shown = items.slice(0, Math.max(0, max));
   const extra = items.length - shown.length;
   return (
     <div {...rest} role="group" aria-label={label} className={cx("ds-avatar-group", className)}>

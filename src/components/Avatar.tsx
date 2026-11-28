@@ -1,4 +1,4 @@
-import { useState, type ComponentPropsWithRef } from "react";
+import { useEffect, useRef, useState, type ComponentPropsWithRef } from "react";
 import { cx } from "../internal/cx";
 import { safeUrl } from "../internal/safe-url";
 
@@ -27,13 +27,19 @@ function colorSlot(name: string): number {
 export function Avatar({ name, src, size = "md", className, ...rest }: AvatarProps) {
   const url = safeUrl(src);
   const [failedUrl, setFailedUrl] = useState<string | undefined>();
+  const imgRef = useRef<HTMLImageElement>(null);
+  // SSR 후 하이드레이션 전에 이미 실패한 이미지는 onError가 다시 오지 않으므로 직접 확인한다.
+  useEffect(() => {
+    const img = imgRef.current;
+    if (url !== undefined && img && img.complete && img.naturalWidth === 0) setFailedUrl(url);
+  }, [url]);
   const showImage = url !== undefined && failedUrl !== url;
   const classes = cx("ds-avatar", `ds-avatar--${size}`, `ds-avatar--c${colorSlot(name)}`, className);
 
   if (showImage) {
     return (
       <span {...rest} className={classes}>
-        <img src={url} alt={name} onError={() => setFailedUrl(url)} />
+        <img ref={imgRef} src={url} alt={name} onError={() => setFailedUrl(url)} />
       </span>
     );
   }
