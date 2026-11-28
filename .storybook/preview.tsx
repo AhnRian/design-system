@@ -14,7 +14,7 @@ const withTheme: Decorator = (Story, context) => {
   const theme = context.globals.theme === "light" ? "light" : "dark";
   document.documentElement.setAttribute("data-ds-theme", theme);
   return (
-    <div className="ds-root" style={{ padding: 24, minHeight: "100%", boxSizing: "border-box" }}>
+    <div className="ds-root" style={{ padding: 24, minHeight: "100vh", boxSizing: "border-box" }}>
       <Story />
     </div>
   );
@@ -41,7 +41,17 @@ const preview: Preview = {
   parameters: {
     backgrounds: { disabled: true },
     layout: "fullscreen",
-    a11y: { test: "error" },
+    a11y: {
+      test: "error",
+      // 스토리는 페이지 일부만 렌더하므로 페이지 단위 규칙(main 랜드마크, h1, region)은 끈다.
+      config: {
+        rules: [
+          { id: "landmark-one-main", enabled: false },
+          { id: "page-has-heading-one", enabled: false },
+          { id: "region", enabled: false },
+        ],
+      },
+    },
     controls: { matchers: { color: /(background|color)$/i } },
   },
 };

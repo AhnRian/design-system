@@ -1,4 +1,4 @@
-import { useMemo, useSyncExternalStore } from "react";
+import { useMemo, useSyncExternalStore, type ReactNode } from "react";
 
 const COLOR_TOKENS = [
   "bg", "bg-top", "bg-deep", "fg", "fg-muted", "fg-subtle", "accent", "accent-strong", "accent-soft", "on-accent",
@@ -26,6 +26,15 @@ function useTokenValues(names: string[]): Record<string, string> {
   }, [names, theme]);
 }
 
+/** 문서 페이지(흰 배경) 위에서도 토큰 색이 실제 테마 바탕에서 보이도록 감싼다. */
+function Panel({ children }: { children: ReactNode }) {
+  return (
+    <div className="ds-root" style={{ padding: 16, borderRadius: 16, marginBlock: 12 }}>
+      {children}
+    </div>
+  );
+}
+
 const grid = { display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(180px, 1fr))", gap: 12 } as const;
 const code = { fontSize: 12, color: "var(--ds-color-fg-muted)", wordBreak: "break-all" } as const;
 
@@ -33,6 +42,7 @@ export function ColorSwatches({ group }: { group: "color" | "avatar" }) {
   const names = group === "color" ? COLOR_TOKENS : AVATAR_TOKENS;
   const values = useTokenValues(names);
   return (
+    <Panel>
     <div style={grid}>
       {names.map((n) => (
         <div key={n} style={{ border: "1px solid var(--ds-color-border-subtle)", borderRadius: 12, overflow: "hidden" }}>
@@ -44,12 +54,14 @@ export function ColorSwatches({ group }: { group: "color" | "avatar" }) {
         </div>
       ))}
     </div>
+    </Panel>
   );
 }
 
 export function FontSamples() {
   const values = useTokenValues(FONT_TOKENS);
   return (
+    <Panel>
     <div style={{ display: "grid", gap: 12 }}>
       {FONT_TOKENS.map((n) => (
         <div key={n}>
@@ -58,12 +70,14 @@ export function FontSamples() {
         </div>
       ))}
     </div>
+    </Panel>
   );
 }
 
 export function RadiusScale() {
   const values = useTokenValues(RADIUS_TOKENS);
   return (
+    <Panel>
     <div style={{ display: "flex", gap: 16, flexWrap: "wrap" }}>
       {RADIUS_TOKENS.map((n) => (
         <div key={n} style={{ textAlign: "center" }}>
@@ -73,12 +87,14 @@ export function RadiusScale() {
         </div>
       ))}
     </div>
+    </Panel>
   );
 }
 
 export function SpaceScale() {
   const values = useTokenValues(SPACE_TOKENS);
   return (
+    <Panel>
     <div style={{ display: "grid", gap: 8 }}>
       {SPACE_TOKENS.map((n) => (
         <div key={n} style={{ display: "flex", alignItems: "center", gap: 12 }}>
@@ -88,5 +104,6 @@ export function SpaceScale() {
         </div>
       ))}
     </div>
+    </Panel>
   );
 }
