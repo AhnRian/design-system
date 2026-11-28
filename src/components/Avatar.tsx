@@ -1,0 +1,45 @@
+import { useState, type ComponentPropsWithRef } from "react";
+import { cx } from "../internal/cx";
+import { safeUrl } from "../internal/safe-url";
+
+export type AvatarProps = Omit<ComponentPropsWithRef<"span">, "children"> & {
+  name: string;
+  src?: string;
+  size?: "sm" | "md" | "lg";
+};
+
+export function getInitials(name: string): string {
+  return name
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((word) => Array.from(word)[0] ?? "")
+    .join("")
+    .toUpperCase();
+}
+
+function colorSlot(name: string): number {
+  let h = 0;
+  for (const ch of name) h = (h * 31 + ch.codePointAt(0)!) >>> 0;
+  return (h % 4) + 1;
+}
+
+export function Avatar({ name, src, size = "md", className, ...rest }: AvatarProps) {
+  const url = safeUrl(src);
+  const [failedUrl, setFailedUrl] = useState<string | undefined>();
+  const showImage = url !== undefined && failedUrl !== url;
+  const classes = cx("ds-avatar", `ds-avatar--${size}`, `ds-avatar--c${colorSlot(name)}`, className);
+
+  if (showImage) {
+    return (
+      <span {...rest} className={classes}>
+        <img src={url} alt={name} onError={() => setFailedUrl(url)} />
+      </span>
+    );
+  }
+  return (
+    <span {...rest} className={classes} role="img" aria-label={name}>
+      <span aria-hidden="true">{getInitials(name)}</span>
+    </span>
+  );
+}

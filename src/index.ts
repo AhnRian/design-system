@@ -4,3 +4,5 @@ export { Field, useFieldControl, type FieldProps } from "./components/Field";
 export { Input, type InputProps } from "./components/Input";
 export { Tag, type TagProps } from "./components/Tag";
 export { StatusDot, type StatusDotProps } from "./components/StatusDot";
+export { Avatar, getInitials, type AvatarProps } from "./components/Avatar";
+export { AvatarGroup, type AvatarGroupProps } from "./components/AvatarGroup";
