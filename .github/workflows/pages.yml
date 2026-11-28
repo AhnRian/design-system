@@ -1,4 +1,4 @@
-name: Demo
+name: Storybook
 on:
   push:
     branches: [main]
@@ -17,8 +17,9 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with: { node-version: 22, cache: pnpm }
       - run: pnpm install --frozen-lockfile
-      - run: pnpm demo:build
+      - run: pnpm build-storybook
+        env: { STORYBOOK_BASE: /design-system/ }
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
-        with: { path: docs-dist }
+        with: { path: storybook-static }
       - id: deploy
         uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
