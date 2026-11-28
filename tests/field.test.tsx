@@ -1,3 +1,4 @@
+import { createRef } from "react";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Field, Input } from "../src";
@@ -22,8 +23,9 @@ test("error sets aria-invalid, is announced and joins the description", () => {
 });
 
 test("required is passed to the input and the star is hidden from screen readers", () => {
-  render(<Field label="방 이름" required><Input /></Field>);
+  const { container } = render(<Field label="방 이름" required><Input /></Field>);
   expect(screen.getByRole("textbox", { name: "방 이름" })).toBeRequired();
+  expect(container.querySelector(".ds-field__required")).toHaveAttribute("aria-hidden", "true");
 });
 
 test("user-supplied aria-describedby is kept", () => {
@@ -47,4 +49,48 @@ test("Input works without Field", () => {
 test("no axe violations", async () => {
   const { container } = render(<Field label="방 이름" hint="최대 20자" error="오류"><Input /></Field>);
   await expectNoA11yViolations(container);
+});
+
+test("Field id prop sets the input id", () => {
+  render(<Field label="이름" id="custom"><Input /></Field>);
+  expect(screen.getByLabelText("이름")).toHaveAttribute("id", "custom");
+});
+
+test("inside a Field, the Input id cannot disconnect the label", () => {
+  render(<Field label="이름" id="custom"><Input id="ignored" /></Field>);
+  expect(screen.getByLabelText("이름")).toHaveAttribute("id", "custom");
+});
+
+test("outside a Field, Input uses its own id", () => {
+  render(<Input id="solo" aria-label="검색" />);
+  expect(screen.getByRole("textbox", { name: "검색" })).toHaveAttribute("id", "solo");
+});
+
+test("user aria-invalid={false} overrides the error state", () => {
+  render(<Field label="이름" error="오류"><Input aria-invalid={false} /></Field>);
+  expect(screen.getByLabelText("이름")).toHaveAttribute("aria-invalid", "false");
+});
+
+test("user required={false} overrides Field required", () => {
+  render(<Field label="이름" required><Input required={false} /></Field>);
+  expect(screen.getByLabelText(/이름/)).not.toBeRequired();
+});
+
+test("no hint and no error means no aria-describedby and no aria-invalid", () => {
+  render(<Field label="이름"><Input /></Field>);
+  const input = screen.getByLabelText("이름");
+  expect(input).not.toHaveAttribute("aria-describedby");
+  expect(input).not.toHaveAttribute("aria-invalid");
+});
+
+test("Input forwards ref to the input element", () => {
+  const ref = createRef<HTMLInputElement>();
+  render(<Field label="이름"><Input ref={ref} /></Field>);
+  expect(ref.current).toBeInstanceOf(HTMLInputElement);
+});
+
+test("className is passed through on Input and Field", () => {
+  const { container } = render(<Field label="이름" className="field-x"><Input className="input-x" /></Field>);
+  expect(container.querySelector(".ds-field")).toHaveClass("field-x");
+  expect(screen.getByLabelText("이름")).toHaveClass("ds-input", "input-x");
 });
