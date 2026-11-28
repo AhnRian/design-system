@@ -45,7 +45,8 @@
     "lint": "eslint .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "check:package": "publint && attw --pack --profile esm-only",
+    "smoke": "node scripts/smoke.mjs",
+    "check:package": "publint && attw --pack --profile esm-only --exclude-entrypoints ./styles.css ./tokens.css",
     "demo": "vite docs",
     "demo:build": "vite build docs --outDir ../docs-dist --emptyOutDir"
   },
