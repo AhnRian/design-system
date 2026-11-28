@@ -11,7 +11,10 @@ test.beforeEach(async ({ page }) => {
 
 for (const theme of ["dark", "light"] as const) {
   test(`${theme} theme has no axe violations (incl. color contrast)`, async ({ page }) => {
-    if (theme === "light") await page.getByRole("button", { name: "밝은 테마" }).click();
+    if (theme === "light") {
+      await page.getByRole("button", { name: "밝은 테마" }).click();
+      await expect(page.locator('main[data-ds-theme="light"]')).toBeAttached();
+    }
     const { violations } = await axe(page).analyze();
     expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
   });
@@ -40,16 +43,24 @@ test("modal traps focus, closes with Escape and restores focus", async ({ page }
   await page.keyboard.press("Enter");
   const dialog = page.getByRole("dialog", { name: "방 만들기" });
   await expect(dialog).toBeVisible();
+  // 열린 직후 포커스는 대화상자 안에 있어야 한다.
+  expect(await page.evaluate(() => document.activeElement?.closest("dialog") != null)).toBe(true);
+  const visited = new Set<string>();
   for (let i = 0; i < 6; i++) {
     await page.keyboard.press("Tab");
     // 네이티브 <dialog>는 마지막 요소에서 Tab하면 브라우저 UI로 나갈 수 있다(body가 활성).
-    // 그래도 대화상자 바깥 페이지 요소에는 절대 포커스가 가지 않아야 한다.
-    const ok = await page.evaluate(() => {
+    // 그래도 대화상자 바깥 페이지 요소에는 절대 포커스가 가지 않아야 한다. (ACCESSIBILITY.md Modal 행 참고)
+    const info = await page.evaluate(() => {
       const el = document.activeElement;
-      return el == null || el === document.body || el.closest("dialog") != null;
+      const outside = el != null && el !== document.body && el.closest("dialog") == null;
+      const inside = el != null && el.closest("dialog") != null;
+      const desc = el && inside ? `${el.tagName}|${el.getAttribute("aria-label") ?? ""}|${el.id}|${el.textContent?.slice(0, 20) ?? ""}` : null;
+      return { outside, desc };
     });
-    expect(ok).toBe(true);
+    expect(info.outside).toBe(false);
+    if (info.desc) visited.add(info.desc);
   }
+  expect(visited.size).toBeGreaterThanOrEqual(2);
   const { violations } = await axe(page).include("dialog").analyze();
   expect(violations).toEqual([]);
   await page.keyboard.press("Escape");
@@ -66,5 +77,6 @@ test("error message is announced and linked", async ({ page }) => {
 });
 
 test("snow is hidden when reduced motion is requested", async ({ page }) => {
+  await expect(page.locator(".ds-snow")).toHaveCount(1);
   await expect(page.locator(".ds-snow")).toBeHidden();
 });

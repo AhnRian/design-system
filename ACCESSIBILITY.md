@@ -10,7 +10,7 @@
 | IconButton | Button | 네이티브 `<button>` | Enter, Space | `aria-label` 필수(타입으로 강제), 아이콘 `aria-hidden` |
 | Field + Input | — (WCAG 1.3.1, 3.3.1, 3.3.2) | `<label for>` + `<input>` | 기본 | `aria-describedby`(hint·error), `aria-invalid`, 오류 `role="alert"`, `required` |
 | Stepper | Spinbutton | `role="spinbutton"` | ↑ → 증가, ↓ ← 감소, PageUp/PageDown 큰 단위, Home 최소, End 최대 | `aria-valuenow/min/max`, `aria-valuetext`, `aria-labelledby`, `aria-disabled`. ± 버튼은 `tabindex="-1"`(APG 권장), 변경값 `aria-live="polite"` |
-| Modal | Dialog (Modal) | 네이티브 `<dialog>` + `showModal()` (바깥은 브라우저가 inert 처리) | Esc 닫기, Tab이 대화상자 안에서만 순환 | `aria-labelledby`(제목), `aria-describedby`(설명), 닫힐 때 여는 버튼으로 포커스 복원 |
+| Modal | Dialog (Modal) | 네이티브 `<dialog>` + `showModal()` (바깥은 브라우저가 inert 처리) | Esc 닫기, Tab은 대화상자 안 요소만 이동(바깥 페이지 요소로는 가지 않음, 끝에서 브라우저 UI로 나갈 수 있음 — 네이티브 dialog 동작) | `aria-labelledby`(제목), `aria-describedby`(설명), 닫힐 때 열기 직전 포커스된 요소로 복원 (Safari는 마우스 클릭 시 버튼에 포커스를 주지 않아, 이 경우 복원 대상이 없음) |
 | Avatar | — | `<img alt>` 또는 `role="img"` + `aria-label` | — | 이니셜은 `aria-hidden` |
 | AvatarGroup | — | `role="group"` + `aria-label` | — | `+N`은 `role="img"` + `aria-label` |
 | StatusDot | — (WCAG 1.4.1) | 텍스트 라벨 필수 | — | 점은 `aria-hidden`, 색만으로 상태를 전달하지 않음 |
