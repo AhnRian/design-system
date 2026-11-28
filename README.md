@@ -6,7 +6,7 @@
 - CSS 변수로 테마를 덮어쓸 수 있음 · 어두운/밝은 테마 내장
 - WCAG AA 대비, 키보드 조작, 화면 낭독기 지원
 
-데모: https://ahnrian.github.io/design-system/
+Storybook: https://ahnrian.github.io/design-system/
 
 ## 설치
 
@@ -85,6 +85,14 @@ import { Button, Field, Input, Stepper } from "@black-peach-cake/design-system";
 - 배포는 GitHub Actions에서 npm provenance 서명과 함께 하도록 준비 중입니다(`publishConfig.provenance`). 첫 배포 후 `npm audit signatures`로 확인할 수 있습니다.
 
 취약점 제보는 [SECURITY.md](./SECURITY.md)를 보세요.
+
+## 개발
+
+```bash
+pnpm storybook        # http://localhost:6006 — 컴포넌트 스토리, a11y 패널, 테마 툴바
+pnpm build-storybook  # storybook-static/ 에 정적 빌드
+pnpm test:e2e         # Storybook을 빌드해 Chromium·WebKit에서 접근성·키보드 e2e 실행
+```
 
 ## 버전 정책
 

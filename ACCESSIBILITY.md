@@ -22,7 +22,7 @@
 - 단위 테스트: axe-core (jsdom, 색 대비 제외)
 - 토큰 대비: `tests/tokens.test.ts` (AA 4.5:1, 포커스 3:1)
 - 포커스 링: box-shadow 링과 함께 투명 `outline`을 남겨 강제 색상 모드(Windows 고대비)에서도 보임(WCAG 2.4.7). `tests/styles.test.ts`가 `outline: none`을 막음
-- 실제 브라우저: `pnpm test:e2e` — Chromium·WebKit에서 axe(색 대비 포함, 두 테마), 키보드 조작, 모달 포커스 가두기·복원, 동작 줄이기
+- 실제 브라우저: `pnpm test:e2e` — Storybook 스토리를 Chromium·WebKit에서 열어 axe(색 대비 포함, 두 테마), 키보드 조작, 모달 포커스 가두기·복원, 동작 줄이기
 
 ## 직접 확인 (릴리스 전)
 

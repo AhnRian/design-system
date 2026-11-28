@@ -66,7 +66,7 @@ merry-christmas(nacho) 서비스의 "밤거리 전구" 디자인에서 서비스
 ## 문서
 
 - README: 설치, 테마 덮어쓰기, 접근성 보장 범위, 보안 원칙
-- 데모 페이지: Vite로 빌드해 GitHub Pages 배포 (Storybook 미사용)
+- Storybook으로 문서화하고 GitHub Pages에 배포 (a11y 패널, 테마 툴바, 자동 문서, 토큰 페이지)
 
 ## 후속 (별도 계획)
 
