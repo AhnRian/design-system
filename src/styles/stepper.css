@@ -1,0 +1,13 @@
+.ds-stepper { display: flex; align-items: center; justify-content: space-between; gap: var(--ds-space-4); }
+.ds-stepper__label { font-size: 14px; font-weight: 500; }
+.ds-stepper__row { display: inline-flex; align-items: center; gap: var(--ds-space-3); }
+.ds-stepper__value {
+  min-width: 2.5ch;
+  text-align: center;
+  font-family: var(--ds-font-hand);
+  font-size: 30px;
+  line-height: 1;
+  border-radius: var(--ds-radius-sm);
+}
+.ds-stepper__value:focus-visible { outline: none; box-shadow: var(--ds-focus-ring); }
+.ds-stepper--disabled { opacity: 0.5; }
