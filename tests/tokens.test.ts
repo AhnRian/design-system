@@ -29,6 +29,13 @@ describe.each(Object.entries(themes))("%s theme", (_name, t) => {
   test("focus color on bg ≥ 3:1 (non-text)", () => {
     expect(contrast(t["--ds-color-focus"]!, bg)).toBeGreaterThanOrEqual(3);
   });
+  test("bulb dot on bg ≥ 3:1 (non-text, WCAG 1.4.11)", () => {
+    expect(contrast(t["--ds-color-bulb"]!, bg)).toBeGreaterThanOrEqual(3);
+  });
+  test("glow tag text on bulb ≥ 4.5:1", () => {
+    // tag.css: .ds-tag--glow uses var(--ds-color-on-bulb); dark value is #3a2a10.
+    expect(contrast(t["--ds-color-on-bulb"]!, t["--ds-color-bulb"]!)).toBeGreaterThanOrEqual(4.5);
+  });
   test("danger text on bg ≥ 4.5:1", () => {
     expect(contrast(t["--ds-color-danger"]!, bg)).toBeGreaterThanOrEqual(4.5);
   });

@@ -11,7 +11,7 @@
 }
 .ds-tag--neutral { background: var(--ds-color-surface-hover); color: var(--ds-color-fg-muted); box-shadow: inset 0 0 0 1px var(--ds-color-border-subtle); }
 .ds-tag--accent { background: var(--ds-color-accent); color: var(--ds-color-on-accent); }
-.ds-tag--glow { background: var(--ds-color-bulb); color: #3a2a10; box-shadow: var(--ds-glow); }
+.ds-tag--glow { background: var(--ds-color-bulb); color: var(--ds-color-on-bulb); box-shadow: var(--ds-glow); }
 .ds-status { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; color: var(--ds-color-fg-muted); }
 .ds-status__dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
 .ds-status__dot--live { background: var(--ds-color-bulb); box-shadow: var(--ds-glow); animation: ds-twinkle 3.4s ease-in-out infinite; }
