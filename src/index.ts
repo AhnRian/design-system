@@ -8,3 +8,4 @@ export { Avatar, getInitials, type AvatarProps } from "./components/Avatar";
 export { AvatarGroup, type AvatarGroupProps } from "./components/AvatarGroup";
 export { Stepper, type StepperProps } from "./components/Stepper";
 export { GlassCard, type GlassCardProps } from "./components/GlassCard";
+export { Modal, type ModalProps } from "./components/Modal";
