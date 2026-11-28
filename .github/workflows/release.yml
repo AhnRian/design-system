@@ -25,4 +25,5 @@ jobs:
           commit: "chore: release"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NPM_CONFIG_LOGLEVEL: verbose # OIDC 교환 실패 원인을 로그에 남긴다
           # npm 토큰 없음: npm Trusted Publishing(OIDC)으로 이 워크플로에서만 배포된다.
