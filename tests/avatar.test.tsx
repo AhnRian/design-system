@@ -1,3 +1,4 @@
+import { createRef } from "react";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { Avatar, AvatarGroup, getInitials } from "../src";
 import { expectNoA11yViolations } from "./axe";
@@ -54,4 +55,51 @@ test("AvatarGroup formatMore overrides the counter label (i18n)", () => {
     </AvatarGroup>,
   );
   expect(screen.getByRole("img", { name: "외 1명" })).toBeInTheDocument();
+});
+
+test("image avatar retries when src changes after an error", () => {
+  const { container, rerender } = render(<Avatar name="Min Ji" src="https://example.com/404.png" />);
+  fireEvent.error(container.querySelector("img")!);
+  expect(container.querySelector("img")).toBeNull();
+  rerender(<Avatar name="Min Ji" src="https://example.com/ok.png" />);
+  expect(container.querySelector("img")).toHaveAttribute("src", "https://example.com/ok.png");
+});
+
+test("data:image/svg+xml src falls back to initials, no <img>", () => {
+  const { container } = render(<Avatar name="민지" src="data:image/svg+xml,<svg onload=alert(1)>" />);
+  expect(container.querySelector("img")).toBeNull();
+  expect(screen.getByRole("img", { name: "민지" })).toHaveTextContent("민");
+});
+
+test("empty name renders a decorative fallback, not role=img", () => {
+  const { container } = render(<Avatar name="   " />);
+  expect(screen.queryByRole("img")).toBeNull();
+  expect(container.firstElementChild!.querySelector('[aria-hidden="true"]')).not.toBeNull();
+});
+
+test("AvatarGroup size applies to children without their own size", () => {
+  render(
+    <AvatarGroup label="g" size="lg">
+      <Avatar name="가" />
+      <Avatar name="나" size="sm" />
+    </AvatarGroup>,
+  );
+  const [a, b] = screen.getAllByRole("img");
+  expect(a).toHaveClass("ds-avatar--lg");
+  expect(b).toHaveClass("ds-avatar--sm");
+  expect(b).not.toHaveClass("ds-avatar--lg");
+});
+
+test("AvatarGroup passes HTML attributes and ref to the div", () => {
+  const ref = createRef<HTMLDivElement>();
+  render(
+    <AvatarGroup ref={ref} label="참여자" id="grp" data-testid="grp" className="extra">
+      <Avatar name="가" />
+    </AvatarGroup>,
+  );
+  const group = screen.getByRole("group", { name: "참여자" });
+  expect(group).toHaveAttribute("id", "grp");
+  expect(group).toHaveAttribute("data-testid", "grp");
+  expect(group).toHaveClass("ds-avatar-group", "extra");
+  expect(ref.current).toBe(group);
 });

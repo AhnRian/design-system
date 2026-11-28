@@ -37,9 +37,17 @@ export function Avatar({ name, src, size = "md", className, ...rest }: AvatarPro
       </span>
     );
   }
+  const initials = getInitials(name);
+  if (initials === "") {
+    return (
+      <span {...rest} className={classes}>
+        <span aria-hidden="true" />
+      </span>
+    );
+  }
   return (
     <span {...rest} className={classes} role="img" aria-label={name}>
-      <span aria-hidden="true">{getInitials(name)}</span>
+      <span aria-hidden="true">{initials}</span>
     </span>
   );
 }
