@@ -9,6 +9,7 @@ test.each([
   "blob:https://example.com/1234",
   "data:image/png;base64,AAAA",
   "data:image/webp;base64,AAAA",
+  "HTTPS://EXAMPLE.COM/a.png",
 ])("allows %s", (url) => {
   expect(safeUrl(url)).toBe(url);
 });
@@ -21,6 +22,12 @@ test.each([
   "data:image/svg+xml,<svg onload=alert(1)>",
   "vbscript:msgbox(1)",
   "",
+  "   ",
+  "//evil.com/x.png",
+  "/\\evil.com",
+  "\x01javascript:alert(1)",
+  "data:image/svg+xml;base64,AAAA",
+  "a.png",
 ])("rejects %j", (url) => {
   expect(safeUrl(url)).toBeUndefined();
 });
