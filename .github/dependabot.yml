@@ -8,6 +8,10 @@ updates:
         dependency-type: development
         update-types: [minor, patch]
     open-pull-requests-limit: 10
+    ignore:
+      # Node 22(.nvmrc)에 맞춘 타입을 쓴다. 런타임을 올릴 때 함께 올린다.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: weekly }
