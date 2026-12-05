@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with: { node-version: 22, cache: pnpm } # registry-url을 주면 setup-node가 가짜 토큰을 넣은 .npmrc를 만들어 OIDC 배포를 막는다
       - run: npm install -g npm@11.6.2 # Trusted Publishing은 npm 11.5.1 이상 필요
       - run: pnpm install --frozen-lockfile
